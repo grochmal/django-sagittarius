@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html
+          PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+          "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+{% load staticfiles %}
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<title>{% block title %}{% endblock %}</title>
+<link rel="icon" type="image/png"
+      href="{% static 'sagittarius/img/lambda-16x16.png' %}" />
+<link rel="stylesheet" type="text/css"
+      href="{% static 'sagittarius/css/sagittarius.css' %}" />
+<link rel="alternate" type="application/atom+xml"
+      href="{{ atom.full_url }}" title="ATOM feed" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="{{ site.name }}" />
+<meta name="author" content="{{ site.context.author }}" />
+<!-- <script type="text/javascript" src="sagittarius.js"></script> -->
+</head>
+<body>
+
+{% block page_top %}
+{% endblock %}
+
+{% block page_main %}
+{% endblock %}
+
+{% block page_bottom %}
+{% endblock %}
+
+</body>
+</html>
+

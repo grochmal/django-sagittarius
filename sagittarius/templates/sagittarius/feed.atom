@@ -1,0 +1,34 @@
+{% extends "sagittarius/base.xml" %}
+
+{% load sagittarius_tags %}
+
+{% block xmlcontent %}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.name }}</title>
+  <id>{% absolute_url 'sagittarius_feed' %}</id>
+  <updated>{{ last_updated|date:'c' }}</updated>
+  <author>
+    <name>{{ site.context.author }}</name>
+    <uri>{% absolute_url 'sagittarius_news' %}</uri>
+  </author>
+  <link rel="self" href="{% absolute_url 'sagittarius_feed' %}" />
+  <link rel="alternate" type="text/html"
+        href="{% absolute_url 'sagittarius_news' %}" />
+{% for a in articles %}
+  <entry>
+    <id>{% absolute_url a.get_absolute_url %}</id>
+    <title>{{ a.title }}</title>
+    <updated>{{ a.mod_date|date:'c' }}</updated>
+    <link rel="alternate" type="text/html"
+          href="{% absolute_url a.get_absolute_url %}"/>
+    <summary type="xhtml">
+      <div xmlns="http://www.w3.org/1999/xhtml">
+{{ a.excerpt_html|safe }}
+      </div>
+    </summary>
+    <published>{{ a.pub_date|date:'c' }}</published>
+  </entry>
+{% endfor %}
+</feed>
+{% endblock %}
+

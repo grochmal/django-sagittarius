@@ -1,0 +1,47 @@
+%YAML 1.1
+---
+- model  : sagittarius.tag
+  pk     : 1
+  fields :
+    slug        : hacking
+    description : >
+      Clever tricks, not necessarily using computers.  Often misunderstood by
+      journalists and overhyped in their effectiveness.
+- model  : sagittarius.tag
+  pk     : 2
+  fields :
+    slug        : email
+    description : >
+      A rather common way of communicating.  Although most people use email
+      every day, most have no idea of what happens under the hood.
+- model  : sagittarius.tag
+  pk     : 3
+  fields :
+    slug        : encryption
+    description : >
+      Act of protecting some information.  And by "protecting" it means making
+      it more costly to get the information than the information is worth.
+- model  : sagittarius.tag
+  pk     : 4
+  fields :
+    slug        : privacy
+    description : >
+      A basic right, often under threat.  The right that it is your own
+      descision where information about your actions and/or beliefs is
+      available, or whether it is available at all.
+- model  : sagittarius.tag
+  pk     : 5
+  fields :
+    slug        : exploit
+    description : >
+      Make a piece of software perform in a way it was not designed to.  Thanks
+      to the fast pace of software development many things get overlooked, some
+      of these overlooks allows to control a program in such a way.
+- model  : sagittarius.tag
+  pk     : 6
+  fields :
+    slug        : design
+    description : >
+      Correct level of abstraction describing a solution.  A good design
+      upfront means less work during implementation, most of the time.
+

@@ -1,0 +1,13 @@
+# python
+*.pyc
+
+# setuptools
+/dist
+/MANIFEST
+
+# django
+/conf
+/media
+/static
+/manage.py
+

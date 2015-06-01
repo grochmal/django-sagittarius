@@ -1,0 +1,26 @@
+2015-06-01 Michal Grochmal <grochmal at member dot fsf dot org>
+
+  * sagittarius/views.py: Added the `SearchView`, this will handle and display
+  search queries over articles.
+
+  * sagittarius/forms.py: First form, `SearchForm`, to be used in a search
+  view.
+
+2015-05-18 Michal Grochmal <grochmal at member dot fsf dot org>
+
+  Initial release:
+
+  * sagittarius/models.py: Base models that are well defined.
+
+  * sagittarius/views.py: Most views are finished.
+
+  * sagittarius/urls.py: Some of the patters miss views.
+
+  * sagittarius/context_processors.py: The current `site` and a list of
+  sections to be used for building the menu can be added to all templates.
+
+  * sagittarius/templatetags/sagittarius_tags.py: `absolute_url` and
+  `paginate_this` template tags.
+
+  * sagittarius/fixtures/tags.yaml: Aome common tags can be loaded from
+  fixtures.

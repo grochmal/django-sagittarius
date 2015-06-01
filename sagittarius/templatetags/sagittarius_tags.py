@@ -1,0 +1,42 @@
+from django import template
+from django.core.urlresolvers import reverse, NoReverseMatch
+
+register = template.Library()
+
+class AbsoluteUrlNode(template.Node):
+    def __init__(self, urlobj=None, urlquoted=None):
+        self.quoted = urlquoted
+        self.urlobj = None
+        if urlobj: self.urlobj = template.Variable(urlobj)
+
+    def render(self, context):
+        rel_url = None
+        request = context.get('request', None)
+        if self.quoted:
+            try: rel_url = reverse(self.quoted[1:-1])
+            except NoReverseMatch: pass
+        elif self.urlobj:
+            try: rel_url = self.urlobj.resolve(context)
+            except template.VariableDoesNotExist: pass
+        if rel_url and request:
+            return request.build_absolute_uri(rel_url)
+        return ''
+
+def do_absolute_url(parser, token):
+    try:
+        name, urlobj = token.split_contents()
+    except ValueError:
+        raise template.TemplateSyntaxError( "%r tag accepts one argument"
+                                          % token.contents.split()[0]     )
+    if urlobj[0] in ('"', "'") and urlobj[0] == urlobj[-1]:  # is quoted
+        return AbsoluteUrlNode(urlquoted=urlobj)
+    return AbsoluteUrlNode(urlobj=urlobj)
+
+register.tag('absolute_url', do_absolute_url)
+
+def paginate_this(context):
+    return { 'page_obj' : context['page_obj'] }
+
+register.inclusion_tag( 'sagittarius/paginate_this.html'
+                      , takes_context=True               )(paginate_this)
+

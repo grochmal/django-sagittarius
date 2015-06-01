@@ -1,0 +1,2 @@
+include README README.md MANIFEST.in ChangeLog
+recursive-include sagittarius *.py
