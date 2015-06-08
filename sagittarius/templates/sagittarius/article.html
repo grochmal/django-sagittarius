@@ -4,6 +4,10 @@
 {{ article.title }}
 {% endblock %}
 
+{% block extra_acc_links %}
+  <li><a href="#page_content">Skip to text</a></li>
+{% endblock %}
+
 {% block toc %}
 <div class="toc">
   <div>Contents</div>
@@ -11,8 +15,8 @@
 <!-- TODO media for alternate formats -->
 {% if article.tags %}
   <div>Tags</div>
-  <div>
-  {% for t in articles.tags.all %}
+  <div class="tag_container">
+  {% for t in article.tags.all %}
   <a class="tag" href="{{ t.get_absolute_url }}">{{ t.slug }}</a>
   {% endfor %}
   </div>
@@ -21,14 +25,19 @@
 {% endblock %}
 
 {% block content %}
-<h1>{{ article.title }}</h1>
+<div class="article" id="page_content"><article>
 
-{{ article.excerpt_html|safe }}
-
-<hr />
-
-<div id="page_content">
 {{ article.body_html|safe }}
-</div>  <!-- page_content -->
+
+<div class="footer"><footer class="fineprint">
+<p>First published on <time datetime="{{ article.pub_date|date:'c' }}">
+{{ article.pub_date|date:'l, F jS o - g:iA' }}</time>.
+</p>
+<p>Last modified on <time datetime="{{ article.mod_date|date:'c' }}">
+{{ article.mod_date|date:'l, F jS o - g:iA' }}</time>.
+</p>
+</footer></div>
+
+</article></div>  <!-- page_content -->
 {% endblock %}
 

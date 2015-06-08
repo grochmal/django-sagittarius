@@ -1,3 +1,6 @@
+# vim
+*.swp
+
 # python
 *.pyc
 
@@ -10,4 +13,7 @@
 /media
 /static
 /manage.py
+
+# data
+/articles
 

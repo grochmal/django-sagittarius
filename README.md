@@ -31,3 +31,9 @@ The COPYING file in the root directory of the project contains a copy of the
 GNU General Public License.  If you cannot find this file, see
 <http://www.gnu.org/licenses/>.
 
+TODO
+----
+
+* `admin.py` for all models
+* `load-article.py` to load articles from CLI
+

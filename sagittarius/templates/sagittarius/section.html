@@ -15,20 +15,7 @@
 
 {% if article_list %}
   {% if is_paginated %}{% paginate_this %}{% endif %}
-<ul class="object_list">
-  {% for a in article_list %}
-  <li><a href="{{ a.get_absolute_url }}">{{ a.title }}</a>
-    <div>{{ a.excerpt_html|safe }}</div>
-    {% if a.tags %}
-    <div>
-      {% for t in a.tags.all %}
-      <a class="tag" href="{{ t.get_absolute_url }}">{{ t.slug }}</a>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </li>
-  {% endfor %}
-</ul>
+{% list_articles %}
   {% if is_paginated %}{% paginate_this %}{% endif %}
 {% else %}
 <p>There are no articles in this section yet, check often.</p>

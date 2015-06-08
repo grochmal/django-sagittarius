@@ -1,3 +1,20 @@
+2015-06-18 Michal Grochmal <grochmal at member dot fsf dot org>
+
+  * sagittarius/views.py: Paginated `SearchView`
+
+  * sagittarius/forms.py: Made boolean fields optional
+
+  * sagittarius/templatetags/sagittarius_tags.py: Added `paginate_form` as an
+  extension of `paginate_this`, and `list_articles` which abstract the lists
+  printed in several places.
+
+  * sagittarius/templates/sagittarius/*: Plethora of modifications that
+  introduce HTML5 semantics.  Back compatibility with older browser was also
+  added.
+
+  * sagittarius/static/sagittarius/css/sagittarius.css: Modified according to
+  HTML5 introduction changes and backward compatibility changes.
+
 2015-06-01 Michal Grochmal <grochmal at member dot fsf dot org>
 
   * sagittarius/views.py: Added the `SearchView`, this will handle and display
@@ -22,5 +39,5 @@
   * sagittarius/templatetags/sagittarius_tags.py: `absolute_url` and
   `paginate_this` template tags.
 
-  * sagittarius/fixtures/tags.yaml: Aome common tags can be loaded from
+  * sagittarius/fixtures/tags.yaml: Some common tags can be loaded from
   fixtures.

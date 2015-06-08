@@ -36,7 +36,18 @@ register.tag('absolute_url', do_absolute_url)
 
 def paginate_this(context):
     return { 'page_obj' : context['page_obj'] }
-
-register.inclusion_tag( 'sagittarius/paginate_this.html'
+register.inclusion_tag( 'sagittarius/include/paginate_this.html'
                       , takes_context=True               )(paginate_this)
+
+def paginate_form(context):
+    return { 'page_obj'  : context['article_list']
+           , 'get_query' : context['get_query']
+           }
+register.inclusion_tag( 'sagittarius/include/paginate_form.html'
+                      , takes_context=True               )(paginate_form)
+
+def list_articles(context):
+    return { 'article_list' : context['article_list'] }
+register.inclusion_tag( 'sagittarius/include/list_articles.html'
+                      , takes_context=True               )(list_articles)
 
