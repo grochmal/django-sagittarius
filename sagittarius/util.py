@@ -1,4 +1,4 @@
-import markdown
+import markdown, re
 
 def md2html(text):
     return markdown.markdown( text

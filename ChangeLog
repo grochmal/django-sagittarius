@@ -1,4 +1,25 @@
-2015-06-18 Michal Grochmal <grochmal at member dot fsf dot org>
+2015-06-10 Michal Grochmal <grochmal at member dot fsf dot org>
+
+  Performed general testing of saving records to the database
+
+  * sagittarius/models.py: Added file uploads to `MediaEntry` and
+  `FormatEntry`, now both can be used to complement `ArticleEntry`
+
+  * sagittarius/admin.py: Created the admin for the app.  A better and more
+  specific admin shall be created later, but this one will do for now.
+
+  * sagittarius/util.py: Fixed missing import of `re` module.
+
+  * sagittarius/templates/sagittarius/sagittarius.html: Added emphasis to the
+  security check of cookies.
+
+  * sagittarius/templates/sagittarius/error/*.html: Added the templates for
+  error pages.
+
+  * setup.py: Added dependency on `pytz` for timezones.  It is now called when
+  saving `ArticleEntry`'s.
+
+2015-06-08 Michal Grochmal <grochmal at member dot fsf dot org>
 
   * sagittarius/views.py: Paginated `SearchView`
 

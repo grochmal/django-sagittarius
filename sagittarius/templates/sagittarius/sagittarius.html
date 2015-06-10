@@ -45,12 +45,12 @@ Atom Feed
 <div class="security_check">
 <!-- security validation: ensure for no information leaks over plain http -->
 {% if request.user.is_authenticated %}
-<div>You're logged in as {{ request.user.username }}</div>
+<div>You're logged in as <strong>{{ request.user.username }}</strong></div>
 {% else %}
 <!-- user authentication cookies not leaking -->
 {% endif %}
 {% if request.session.session_key %}
-<div>The session is {{ request.session.session_key }}</div>
+<div>The session is <em>{{ request.session.session_key }}</em></div>
 {% else %}
 <!-- session cookies not leaking -->
 {% endif %}
