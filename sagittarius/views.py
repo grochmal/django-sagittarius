@@ -11,13 +11,23 @@ from django.contrib.sites.models import Site
 from sagittarius.models import Section, Tag, ArticleEntry, LinkEntry
 from sagittarius.forms import SearchForm
 
-class Error400View(TemplateView):
+class HackErrorPg(TemplateView):
+    '''Hack to work around django bug 24829
+
+    See: https://code.djangoproject.com/ticket/24829
+    '''
+    def dispatch(self, request, *args, **kwargs):
+        response = super(HackErrorPg, self).dispatch(request , *args, **kwargs)
+        response.render()
+        return response
+
+class Error400View(HackErrorPg):
     template_name = 'sagittarius/error/400.html'
-class Error403View(TemplateView):
+class Error403View(HackErrorPg):
     template_name = 'sagittarius/error/403.html'
-class Error404View(TemplateView):
+class Error404View(HackErrorPg):
     template_name = 'sagittarius/error/404.html'
-class Error500View(TemplateView):
+class Error500View(HackErrorPg):
     template_name = 'sagittarius/error/500.html'
 
 class SectionView(ListView):
@@ -27,7 +37,8 @@ class SectionView(ListView):
 
     def get_queryset(self):
         self.section = get_object_or_404(Section, slug=self.kwargs['section'])
-        return ArticleEntry.live.filter(section=self.section)
+        live = ArticleEntry.live.for_site(self.request)
+        return live.filter(section=self.section)
 
     def get_context_data(self, **kwargs):
         context = super(SectionView, self).get_context_data(**kwargs)
@@ -39,7 +50,7 @@ class ArticleView(DetailView):
     context_object_name = 'article'
 
     def get_object(self):  # otherwise we would need to pass the PK
-        self.site    = Site.objects.get_current()
+        self.site    = Site.objects.get_current(self.request)
         self.section = get_object_or_404(Section, slug=self.kwargs['section'])
         self.article = get_object_or_404( ArticleEntry
                                         , site=self.site
@@ -80,18 +91,13 @@ class SearchView(FormView):
         tags   = ArticleEntry.live.none()
         titles = ArticleEntry.live.none()
         bodies = ArticleEntry.live.none()
-        if stag and case:
-            tags = ArticleEntry.live.filter(tags__slug=self.query)
-        elif stag:
-            tags = ArticleEntry.live.filter(tags__slug__iexact=query)
-        if sbody and case:
-            bodies = ArticleEntry.live.filter(body_html__contains=query)
-        elif sbody:
-            bodies = ArticleEntry.live.filter(body_html__icontains=query)
-        if stitle and case:
-            titles = ArticleEntry.live.filter(title__contains=query)
-        elif stitle:
-            titles = ArticleEntry.live.filter(title__icontains=query)
+        live   = ArticleEntry.live.for_site(self.request)
+        if stag and case : tags = live.filter(tags__slug=self.query)
+        elif stag        : tags = live.filter(tags__slug__iexact=query)
+        if sbody and case : bodies = live.filter(body_html__contains=query)
+        elif sbody        : bodies = live.filter(body_html__icontains=query)
+        if stitle and case : titles = live.filter(title__contains=query)
+        elif stitle        : titles = live.filter(title__icontains=query)
         return (tags | titles | bodies).distinct()
 
     def paginate_search(self, object_list, mutable_get):
@@ -131,17 +137,20 @@ class SearchView(FormView):
         return context
 
 class FeedView(ListView):
-    queryset            = ArticleEntry.live.all()[:12]
     template_name       = 'sagittarius/feed.atom'
     context_object_name = 'articles'
+
+    def get_queryset(self):
+        live = ArticleEntry.live.for_site(self.request)
+        return live.all()[:12]
 
     def get_context_data(self, **kwargs):
         context = super(FeedView, self).get_context_data(**kwargs)
         try:
-            latest  = ArticleEntry.live.latest('pub_date')
+            last = ArticleEntry.live.for_site(self.request).latest('pub_date')
         except ObjectDoesNotExist:
             raise Http404
-        context['last_updated'] = latest.pub_date
+        context['last_updated'] = last.pub_date
         return context
 
 class NewsView(ListView):
@@ -149,5 +158,6 @@ class NewsView(ListView):
     context_object_name = 'article_list'
 
     def get_queryset(self):
-        return ArticleEntry.live.order_by('-pub_date')[:6]
+        live = ArticleEntry.live.for_site(self.request)
+        return live.order_by('-pub_date')[:6]
 

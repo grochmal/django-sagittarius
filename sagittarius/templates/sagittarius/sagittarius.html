@@ -1,6 +1,7 @@
 {% extends "sagittarius/base.html" %}
 
 {% load staticfiles %}
+{% load sagittarius_tags %}
 
 {% block page_top %}
 <div class="header" id="page_top"><header>
@@ -65,11 +66,13 @@ Atom Feed
 {% for msec in menu_sections %}
   <li>
     <a href="{{ msec.get_absolute_url }}">{{ msec.title }}</a>
+    {% site_entries msec.articles as msec_site_articles %}
+    {% site_entries msec.links    as msec_site_links    %}
     <ul>
-    {% for feat in msec.articles.live %}
+    {% for feat in msec_site_articles %}
       <li><a href="{{ feat.get_absolute_url }}">{{ feat.menu_entry }}</a></li>
     {% endfor %}
-    {% for link in msec.links.all %}
+    {% for link in msec_site_links %}
       <li><a href="{{ link.get_absolute_url }}">{{ link.menu_entry }}</a></li>
     {% endfor %}
     </ul>

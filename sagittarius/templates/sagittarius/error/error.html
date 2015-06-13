@@ -5,6 +5,15 @@
 {% block page_top %}
 <div class="header" id="page_top"><header>
 
+<div id="accessibility_links">
+<ul>
+{% block extra_acc_links %}
+{% endblock %}
+  <li><a href="#page_main">Skip to content</a></li>
+  <li><a href="#nav">Skip to navigation</a></li>
+</ul>
+</div>
+
 <div class="topl">
 <div class="terminal_logo">
 {{ site.context.logo|safe }}

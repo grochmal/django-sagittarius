@@ -85,10 +85,23 @@ class BaseEntry(models.Model):
     class Meta:
         abstract = True
 
+class LinkManagerAll(models.Manager):
+    '''Hack to make links look like articles for navigation menu purposes'''
+    use_for_related_fields = True
+
+    def live(self, *args, **kwargs):
+        return self.get_queryset()
+
+    def for_site(self, request):
+        site = Site.objects.get_current(request)
+        return self.live().filter(site=site)
+
 class LinkEntry(BaseEntry):
     section = models.ForeignKey(Section,   related_name='links')
     site    = models.ManyToManyField(Site, related_name='links')
-    link    = models.URLField(unique=True)
+    link    = models.URLField()
+
+    objects = LinkManagerAll()
 
     def get_absolute_url(self):
         return reverse('sagittarius_link', kwargs={'link':self.slug})
@@ -96,15 +109,20 @@ class LinkEntry(BaseEntry):
     class Meta:
         verbose_name        = 'Link'
         verbose_name_plural = 'Links'
-        ordering            = ['-priority', 'menu_entry']
+        ordering            = [ '-priority' , 'menu_entry' ]
+        unique_together     = ( 'section' , 'slug' )
 
 class ArticleQuerySet(models.query.QuerySet):
     def live(self):
-        site = Site.objects.get_current()
-        return self.filter(site=site, status=self.model.LIVE_STATUS)
+        return self.filter(status=self.model.LIVE_STATUS)
 
 class ArticleManagerAll(models.Manager):
-    '''Hack to allow filtering for live objects in templates'''
+    '''
+    Hack to allow filtering for live objects in templates
+
+    Unfortunately it only works if using a single site, if you use more than
+    one site use the custom tags instead.
+    '''
     use_for_related_fields = True
 
     def get_queryset(self):
@@ -113,12 +131,19 @@ class ArticleManagerAll(models.Manager):
     def live(self, *args, **kwargs):
         return self.get_queryset().live(*args, **kwargs)
 
+    def for_site(self, request):
+        site = Site.objects.get_current(request)
+        return self.live().filter(site=site)
+
 class LiveArticleManager(models.Manager):
     '''Only live articles and the correct ones for the current site'''
     def get_queryset(self):
-        site = Site.objects.get_current()
-        qs   = super(LiveArticleManager, self).get_queryset()
-        return qs.filter(site=site, status=self.model.LIVE_STATUS)
+        qs = super(LiveArticleManager, self).get_queryset()
+        return qs.filter(status=self.model.LIVE_STATUS)
+
+    def for_site(self, request):
+        site = Site.objects.get_current(request)
+        return self.get_queryset().filter(site=site)
 
 class ArticleEntry(BaseEntry):
     LIVE_STATUS      = 1
@@ -170,8 +195,8 @@ class ArticleEntry(BaseEntry):
     class Meta:
         verbose_name        = 'Article'
         verbose_name_plural = 'Articles'
-        ordering            = ['-priority', 'title', '-mod_date']
-        unique_together     = ('section', 'slug')
+        ordering            = [ '-priority' , 'title' , '-mod_date' ]
+        unique_together     = ( 'section' , 'slug' )
 
 class LimitedSizeFileField(models.FileField):
 

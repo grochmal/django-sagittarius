@@ -1,6 +1,6 @@
 pkgname           = 'django-sagittarius'
 __description__   = 'publishing engine, designed to be text browser friendly'
-__version__       = '0.3'
+__version__       = '0.5'
 __author__        = 'Michal Grochmal'
 __author_email__  = 'grochmal at member dot fsf dot org'
 __copyright__     = 'Michal Grochmal (C) 2015'

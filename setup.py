@@ -26,6 +26,7 @@ CLS = \
 REQS = [ 'django >= 1.8'
        , 'PyYAML >= 3.11'
        , 'pytz >= 2015.4'
+       , 'Markdown >= 2.6.2'
        ]
 
 setup( name             = sagittarius.pkgname

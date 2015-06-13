@@ -17,7 +17,7 @@ class SearchForm(forms.Form):
         super(SearchForm, self).__init__(*args, **kwargs)
         self.label_suffix = ''
         self.fields['query'].error_messages = { 'required'
-                                              : 'You must input a query' }
+                                              : 'You must give a query' }
 
     def clean_query(self):
         query = self.cleaned_data['query'].strip()

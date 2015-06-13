@@ -1,3 +1,45 @@
+2015-06-12 Michal Grochmal <grochmal at member dot fsf dot org>
+
+  * sagittarius/admin.py: Proper formatting for `ArticleEntry`.
+
+  * sagittarius/context_processors.py: Added the request object to the site
+  processing.
+
+  * sagittarius/forms.py: Changed the error message when the query is missing.
+
+  * sagittarius/models.py: Changed all object managers for `ArticleEntry` to
+  expect a request object, this was needed to deal in a different way with
+  different sites.
+
+  * sagittarius/models.py: Added a custom object manager to `LinkEntry` so it
+  can now be called in the same way as `ArticleEntry`.
+
+  * sagittarius/templates/sagittarius/article.html: Changed text of the first
+  accessibility link to make it clearer.
+
+  * sagittarius/templates/sagittarius/base.html: Added a new block that allow
+  to customise <head> from extending templates.
+
+  * sagittarius/templates/sagittarius/error/error.html: Added accessibility
+  links.
+
+  * sagittarius/templates/sagittarius/error/*.html: Added titles to the error
+  pages.
+
+  * sagittarius/templatetags/sagittarius_tags.py: New tag `site_entries` used
+  to produce entries (`ArticleEntry` and/or `LinkEntry`) specific to the
+  current site.  Used to construct the navigation menu.
+
+  * sagittarius/views.py: Changed all calls to `ArticleEntry` object managers
+  to pass the request object.  It will be then used to retrieve the correct
+  entries for the current site.
+
+  * sagittarius/views.py: Added `HackErrorPg` as a base for all error views,
+  this is needed as a work around django bug 24829.  Shall be removed once the
+  django guys fix it.
+
+  * setup.py: Fixed the dependency for `Markdown`.
+
 2015-06-10 Michal Grochmal <grochmal at member dot fsf dot org>
 
   Performed general testing of saving records to the database

@@ -12,7 +12,10 @@
 <meta charset="utf-8" />
 <meta name="description" content="{{ site.name }}" />
 <meta name="author" content="{{ site.context.author }}" />
-<!-- <script type="text/javascript" src="sagittarius.js"></script> -->
+{% block extra_headers %}
+<!-- use JS only when it is needed
+<script type="text/javascript" src="sagittarius.js"></script> -->
+{% endblock %}
 </head>
 <body>
 

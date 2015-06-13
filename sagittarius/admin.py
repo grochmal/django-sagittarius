@@ -45,7 +45,21 @@ class FormatEntryAdmin(admin.TabularInline):
     model = models.FormatEntry
 
 class ArticleEntryAdmin(admin.ModelAdmin):
-    inlines = ( MediaEntryAdmin , FormatEntryAdmin )
+    fields = ( 'title'
+             , ( 'menu_entry' , 'slug'     )
+             , ( 'featured'   , 'priority' )
+             , ( 'pub_date'   , 'site'     )
+             , 'status'
+             , 'section'
+             , 'author'
+             , 'excerpt'
+             , 'body'
+             , 'tags'
+             )
+    list_display  = ( 'title' , 'section' , 'featured' , 'priority' )
+    list_filter   = ( 'site'  , 'section' , 'featured' )
+    search_fields = ( 'title' , 'excerpt' , 'body' )
+    inlines       = ( MediaEntryAdmin , FormatEntryAdmin )
     filter_horizontal = ('tags',)
 admin.site.register(models.ArticleEntry, ArticleEntryAdmin)
 

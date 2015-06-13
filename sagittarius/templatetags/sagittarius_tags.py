@@ -51,3 +51,10 @@ def list_articles(context):
 register.inclusion_tag( 'sagittarius/include/list_articles.html'
                       , takes_context=True               )(list_articles)
 
+def site_entries(context, section_entries):
+    request = context.get('request', None)
+    if request : entries = section_entries.for_site(request)
+    else       : entries = section_entries.live()
+    return entries
+register.assignment_tag(takes_context=True)(site_entries)
+
