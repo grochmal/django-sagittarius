@@ -1,5 +1,8 @@
-django-sagittarius - publishing engine, designed to be text browser friendly
-============================================================================
+django-sagittarius
+==================
+
+a publishing engine designed to be text browser friendly
+--------------------------------------------------------
 
 django-sagittarius is designed with text browsers in mind, e.g lynx, elinks or
 w3m, whilst still looking modern on graphical browsers.  To allow for this the

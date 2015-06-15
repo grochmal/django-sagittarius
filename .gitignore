@@ -14,9 +14,7 @@
 /static
 /manage.py
 
-# data
-/articles
-
 # nginx
 /error
+/uwsgi_params
 
