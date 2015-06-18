@@ -1,3 +1,27 @@
+2015-06-17 Michal Grochmal <grochmal at member dot fsf dot org>
+
+  * sagittarius/models.py: Fixed the `save` method on `ArticleEntry` which now
+  allows to use the multiple databases feature of django.
+
+  * sagittarius/models.py: Added an optional element (`style`) to
+  `SiteContext`, this element allows for CSS style customisation depending on
+  the current site.
+
+  * sagittarius/templates/sagittarius/base.html: Added extra customisation of
+  the style of the page depending on the current site.
+
+  * sagittarius/views.py: Fixed the `FeedView` to properly serve atom feeds as
+  `application/atom+xml` MIME type.
+
+  * sagittarius/views.py: Modified `ArticleView` to allow the display of
+  `PROTECTED` articles.  `PROTECTED` articles can be accessed directly through
+  their URL but are not searchable and not listed anywhere on the website.
+
+  * load-article.py: Moved this script to another project.
+
+  * sagittarius/static/sagittarius/css/sagittarius.css: Modified padding and
+  alignment of table elements, these are important for tables inside articles.
+
 2015-06-12 Michal Grochmal <grochmal at member dot fsf dot org>
 
   * sagittarius/admin.py: Proper formatting for `ArticleEntry`.

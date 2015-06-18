@@ -26,6 +26,9 @@ class SiteContext(models.Model):
     logo      = models.TextField(help_text="html allowed")
     motd      = models.TextField(help_text="message of the day (html)")
     news      = models.TextField(help_text="excerpt for the main page (html)")
+    style     = models.TextField( blank=True
+                                , help_text="Extra style (CSS) for this site"
+                                )
 
     def __unicode__(self):
         return self.site.name
@@ -173,7 +176,7 @@ class ArticleEntry(BaseEntry):
     objects = ArticleManagerAll()
     live    = LiveArticleManager()
 
-    def save(self, force_insert=False, force_update=False):
+    def save(self, force_insert=False, force_update=False, using=None):
         self.body_html    = md2html(self.body)
         self.excerpt_html = md2html(self.excerpt)
         self.content_html = make_content(self.body)
@@ -185,7 +188,7 @@ class ArticleEntry(BaseEntry):
             self.featured = False
         if not self.featured:
             self.priority = 0
-        super(ArticleEntry, self).save(force_insert, force_update)
+        super(ArticleEntry, self).save(force_insert, force_update, using)
 
     def get_absolute_url(self):
         return reverse( 'sagittarius_article'
