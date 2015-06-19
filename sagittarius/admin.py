@@ -8,6 +8,7 @@ class SiteContextAdmin(admin.ModelAdmin):
              , 'logo'
              , 'motd'
              , 'news'
+             , 'style'
              )
     list_display  = ( 'site' , 'author' , 'copyright' )
     list_filter   = ( 'site' ,)
@@ -31,7 +32,8 @@ class LinkEntryAdmin(admin.ModelAdmin):
     fields = ( 'menu_entry'
              , ( 'slug'     , 'link'     )
              , ( 'featured' , 'priority' )
-             , ( 'section'  , 'site'     )
+             , ( 'site'     , 'hash'     )
+             , 'section'
              )
     list_display  = ( 'menu_entry' , 'section' , 'featured' , 'priority' )
     list_filter   = ( 'site' , 'section' , 'featured' )
@@ -48,7 +50,8 @@ class ArticleEntryAdmin(admin.ModelAdmin):
     fields = ( 'title'
              , ( 'menu_entry' , 'slug'     )
              , ( 'featured'   , 'priority' )
-             , ( 'pub_date'   , 'site'     )
+             , ( 'site'       , 'hash'     )
+             , 'pub_date'
              , 'status'
              , 'section'
              , 'author'

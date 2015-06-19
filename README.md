@@ -42,7 +42,5 @@ TODO
 * Remove the "Contents" div if there is not index for the article, this will
   not be needed anymore once the `markdown` format is present on every article.
 
-* Add extra customisation options to the footer of the page.
-
 * Add a `sitemap` and upload it into google's indexing engine.
 

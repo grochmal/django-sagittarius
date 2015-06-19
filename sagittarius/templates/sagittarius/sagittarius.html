@@ -73,7 +73,8 @@ Atom Feed
       <li><a href="{{ feat.get_absolute_url }}">{{ feat.menu_entry }}</a></li>
     {% endfor %}
     {% for link in msec_site_links %}
-      <li><a href="{{ link.get_absolute_url }}">{{ link.menu_entry }}</a></li>
+      <li><a href="{{ link.get_absolute_url }}"
+             target="_blank">{{ link.menu_entry }}</a></li>
     {% endfor %}
     </ul>
   </li>
@@ -99,6 +100,7 @@ Atom Feed
 
 <hr />
 
+{% block copyright_footer %}
 <p><a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
    <img class="button" alt="[Creative Commons Licence]"
         src="{% static 'sagittarius/img/by-sa-88x31.png' %}" /></a>
@@ -116,6 +118,7 @@ GNU GPL licence version 3, or (at your option) any later version of the
 licence</a>.
 </p>
 <p>This page is text browser friendly (is yours?).</p>
+{% endblock %}
 
 </footer></div>  <!-- page_bottom -->
 {% endblock %}

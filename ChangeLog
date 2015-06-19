@@ -1,3 +1,30 @@
+2015-06-18 Michal Grochmal <grochmal at member dot fsf dot org>
+
+  * sagittarius/templates/sagittarius/sagittarius.html: Changed external links
+  in the navigation bar to always open in new tabs.  Added a customisable block
+  for the copyright section of the footer.
+
+  * sagittarius/static/sagittarius/img/by-*.png: Added freely available
+  creative commons buttons to facilitate the use of them in the copyright
+  footer.
+
+  * sagittarius/models.py: Added the `hash` field to `LinkEntry` and
+  `ArticleEntry`.  This new field will allow more control over the URLs for
+  links and articles: it will make it harder for impolite crawlers discover
+  protected pages and, even if such a crawler discovers one, the URL of the
+  page can be changed without modifying the title and slug.  Also, the field
+  allows for different versions of the same article to be present on different
+  sites, yet such articles shall be avoided because the namespace for extra
+  media is *not* divided based on the hash (and may result in overwritten
+  files).
+
+  * sagittarius/admin.py: Added the new fields to their respective admin pages.
+
+  * sagittarius/urls.py: Modified link and article URLs to include the `hash`.
+
+  * sagittarius/views.py: Modified link and article views to include the
+  `hash`.
+
 2015-06-17 Michal Grochmal <grochmal at member dot fsf dot org>
 
   * sagittarius/models.py: Fixed the `save` method on `ArticleEntry` which now

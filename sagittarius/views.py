@@ -56,6 +56,7 @@ class ArticleView(DetailView):
         self.section = get_object_or_404(Section, slug=self.kwargs['section'])
         self.article = get_object_or_404( ArticleEntry
                                         , site=self.site
+                                        , hash=self.kwargs['hash']
                                         , status__in=live_or_prot
                                         , section=self.section
                                         , slug=self.kwargs['article'] )
@@ -66,7 +67,8 @@ class LinkView(RedirectView):
     query_string = False
 
     def get_redirect_url(self, *args, **kwargs):
-        link = get_object_or_404(LinkEntry, slug=kwargs['link'])
+        link = get_object_or_404( LinkEntry
+                                , hash=kwargs['hash'], slug=kwargs['link'] )
         return link.link
 
 class TagView(RedirectView):
