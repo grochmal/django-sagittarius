@@ -2,10 +2,12 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.contrib.sites.models import Site
 from django.core.urlresolvers import reverse
+from django.core.validators import RegexValidator
 
 import datetime
 from pytz import timezone
 from os import path
+from hashlib import sha1
 from django import forms
 from django.utils.text import slugify
 from django.core.files.storage import FileSystemStorage
@@ -26,6 +28,9 @@ class SiteContext(models.Model):
     logo      = models.TextField(help_text="html allowed")
     motd      = models.TextField(help_text="message of the day (html)")
     news      = models.TextField(help_text="excerpt for the main page (html)")
+    style     = models.TextField( blank=True
+                                , help_text="Extra style (CSS) for this site"
+                                )
 
     def __unicode__(self):
         return self.site.name
@@ -72,10 +77,16 @@ class Tag(models.Model):
     class Meta:
         ordering = ['slug']
 
+hash_validator = RegexValidator( r'^[0-9a-f]*$'
+                               , 'Must be a hexadecimal (0-9a-f) value')
+
 class BaseEntry(models.Model):
     slug       = models.SlugField(help_text='To build the URL')
     priority   = models.PositiveSmallIntegerField(default=0)
     featured   = models.BooleanField(default=False)
+    hash       = models.CharField( max_length=6, blank=True
+                                 , validators=[hash_validator]
+                                 , help_text='6 character hash (default sha1)')
     menu_entry = models.CharField( max_length=30
                                  , help_text='Short entry (max 30 chars)' )
 
@@ -104,13 +115,19 @@ class LinkEntry(BaseEntry):
     objects = LinkManagerAll()
 
     def get_absolute_url(self):
-        return reverse('sagittarius_link', kwargs={'link':self.slug})
+        return reverse('sagittarius_link', kwargs={ 'link' : self.slug
+                                                  , 'hash' : self.hash })
+
+    def save(self, force_insert=False, force_update=False, using=None):
+        if not self.hash:
+            self.hash = sha1(self.link).hexdump()[:6]
+        super(LinkEntry, self).save(force_insert, force_update, using)
 
     class Meta:
         verbose_name        = 'Link'
         verbose_name_plural = 'Links'
         ordering            = [ '-priority' , 'menu_entry' ]
-        unique_together     = ( 'section' , 'slug' )
+        unique_together     = ( 'section' , 'slug' , 'hash' )
 
 class ArticleQuerySet(models.query.QuerySet):
     def live(self):
@@ -173,7 +190,7 @@ class ArticleEntry(BaseEntry):
     objects = ArticleManagerAll()
     live    = LiveArticleManager()
 
-    def save(self, force_insert=False, force_update=False):
+    def save(self, force_insert=False, force_update=False, using=None):
         self.body_html    = md2html(self.body)
         self.excerpt_html = md2html(self.excerpt)
         self.content_html = make_content(self.body)
@@ -185,18 +202,21 @@ class ArticleEntry(BaseEntry):
             self.featured = False
         if not self.featured:
             self.priority = 0
-        super(ArticleEntry, self).save(force_insert, force_update)
+        if not self.hash:
+            self.hash = sha1(self.body).hexdump()[:6]
+        super(ArticleEntry, self).save(force_insert, force_update, using)
 
     def get_absolute_url(self):
         return reverse( 'sagittarius_article'
                       , kwargs={ 'article' : self.slug
+                               , 'hash'    : self.hash
                                , 'section' : self.section.slug })
 
     class Meta:
         verbose_name        = 'Article'
         verbose_name_plural = 'Articles'
         ordering            = [ '-priority' , 'title' , '-mod_date' ]
-        unique_together     = ( 'section' , 'slug' )
+        unique_together     = ( 'section' , 'slug' , 'hash' )
 
 class LimitedSizeFileField(models.FileField):
 

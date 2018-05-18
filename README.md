@@ -37,14 +37,10 @@ GNU General Public License.  If you cannot find this file, see
 TODO
 ----
 
-* `load-article.py` to load articles from CLI
-
 * Add the `markdown` format as an alternate format of every article.
-
-* Add a way of customising CSS rules depending on the current site.
 
 * Remove the "Contents" div if there is not index for the article, this will
   not be needed anymore once the `markdown` format is present on every article.
 
-* Add extra customisation options to the footer of the page.
+* Add a `sitemap` and upload it into google's indexing engine.
 

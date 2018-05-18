@@ -262,4 +262,8 @@ thead tr { background-color : #c3c3c3;
            text-align       : left;
 }
 tr:nth-child(2n) { background-color : #c3c3c3; }
+td { text-align : right;
+     padding    : 0.2em 0.5em;
+}
+td:first-child { text-align : left; }
 

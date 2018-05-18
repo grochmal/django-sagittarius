@@ -50,11 +50,14 @@ class ArticleView(DetailView):
     context_object_name = 'article'
 
     def get_object(self):  # otherwise we would need to pass the PK
+        live_or_prot = ( ArticleEntry.LIVE_STATUS
+                       , ArticleEntry.PROTECTED_STATUS )
         self.site    = Site.objects.get_current(self.request)
         self.section = get_object_or_404(Section, slug=self.kwargs['section'])
         self.article = get_object_or_404( ArticleEntry
                                         , site=self.site
-                                        , status=ArticleEntry.LIVE_STATUS
+                                        , hash=self.kwargs['hash']
+                                        , status__in=live_or_prot
                                         , section=self.section
                                         , slug=self.kwargs['article'] )
         return self.article
@@ -64,7 +67,8 @@ class LinkView(RedirectView):
     query_string = False
 
     def get_redirect_url(self, *args, **kwargs):
-        link = get_object_or_404(LinkEntry, slug=kwargs['link'])
+        link = get_object_or_404( LinkEntry
+                                , hash=kwargs['hash'], slug=kwargs['link'] )
         return link.link
 
 class TagView(RedirectView):
@@ -139,6 +143,7 @@ class SearchView(FormView):
 class FeedView(ListView):
     template_name       = 'sagittarius/feed.atom'
     context_object_name = 'articles'
+    content_type        = 'application/atom+xml'
 
     def get_queryset(self):
         live = ArticleEntry.live.for_site(self.request)
