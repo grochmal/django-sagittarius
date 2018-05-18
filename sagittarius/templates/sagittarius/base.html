@@ -3,10 +3,14 @@
 <html lang="en">
 <head>
 <title>{% block title %}{% endblock %}</title>
+{% with favicon='sagittarius/img/lambda-16x16.png' %}
 <link rel="icon" type="image/png"
-      href="{% static 'sagittarius/img/lambda-16x16.png' %}" />
+      href="{{ request.scheme }}{% static favicon %}" />
+{% endwith %}
+{% with css='sagittarius/css/sagittarius.css' %}
 <link rel="stylesheet" type="text/css"
-      href="{% static 'sagittarius/css/sagittarius.css' %}" />
+      href="{{ request.scheme }}{% static css %}" />
+{% endwith %}
 <link rel="alternate" type="application/atom+xml"
       href="{{ atom.full_url }}" title="ATOM feed" />
 <meta charset="utf-8" />

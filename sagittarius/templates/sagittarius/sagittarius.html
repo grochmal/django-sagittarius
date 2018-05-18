@@ -36,8 +36,10 @@
       title="Advanced Search Options">Advanced Search</a></p>
 <p><a href="{% url 'sagittarius_atom' %}" title="Atom Feed">
 Atom Feed
+{% with feed_icon='sagittarius/img/feed-icon-14x14.png' %}
 <img class="feed" alt="[Atom Feed]"
-     src="{% static 'sagittarius/img/feed-icon-14x14.png' %}" />
+     src="{{ request.scheme }}{% static feed_icon %}" />
+{% endwith %}
 </a></p>
 </div>
 </div>
@@ -100,8 +102,10 @@ Atom Feed
 <hr />
 
 <p><a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
-   <img class="button" alt="[Creative Commons Licence]"
-        src="{% static 'sagittarius/img/by-sa-88x31.png' %}" /></a>
+  {% with by_sa='sagittarius/img/by-sa-88x31.png' %}
+  <img class="button" alt="[Creative Commons Licence]"
+       src="{{ request.scheme }}{% static by_sa %}" /></a>
+  {% endwith %}
 {{ site.context.copyright }}
 </p>
 <p>This page is licenced under a <a rel="license"
